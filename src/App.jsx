@@ -22,7 +22,7 @@ export default function App() {
     setLoading(true);
     setResult(null);
     try {
- const response = await fetch('https://onrender.com', {
+ const response = await fetch('https://instaboost-backend-rg0s.onrender.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ topic, vibe, language }),
