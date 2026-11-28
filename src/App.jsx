@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { AdMob, BannerAdSize, BannerAdPosition } from '@capacitor-community/admob';
 
 export default function App() {
   const [topic, setTopic] = useState('');
@@ -13,9 +14,25 @@ export default function App() {
   const vibes = ['Aesthetic & Chill', 'Mass & Attitude', 'Funny & Relatable', 'Motivational', 'Travel & Vlog'];
   const languages = ['Tanglish', 'English', 'Tamil'];
 
-  useEffect(() => {
+   useEffect(() => {
     const stored = localStorage.getItem('instaboost_saved');
     if (stored) setSavedList(JSON.parse(stored));
+
+    const showBanner = async () => {
+      try {
+        await AdMob.initialize();
+        await AdMob.showBanner({
+          adId: 'INGA_UNGA_BANNER_AD_UNIT_ID_PASTE_PANNUNGA',
+          adSize: BannerAdSize.ADAPTIVE_BANNER,
+          position: BannerAdPosition.BOTTOM_CENTER,
+          margin: 0,
+          isTesting: true
+        });
+      } catch (e) {
+        console.log('AdMob skip:', e);
+      }
+    };
+    showBanner();
   }, []);
   const handleGenerate = async () => {
     if (!topic.trim()) return alert('First oru topic enter pannunga bro!');
