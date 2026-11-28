@@ -30,9 +30,10 @@ export default function App() {
       const json = await response.json();
       if (json.success) setResult(json.data);
       else alert('Error: ' + json.message);
-    } catch {
-      alert('Backend server running-la irukka nu check pannunga!');
-    } finally {
+} catch (err) {
+  alert('Error: ' + err.message);
+} finally {
+
       setLoading(false);
     }
   };
@@ -126,7 +127,7 @@ export default function App() {
 }
 const styles = {
   container: { minHeight: '100vh', backgroundColor: '#0f172a', display: 'flex', justifyContent: 'center', fontFamily: 'system-ui, sans-serif', color: '#f8fafc' },
-  appShell: { width: '100%', maxWidth: '460px', padding: '20px 16px 60px' },
+ appShell: { width: '100%', maxWidth: '460px', padding: '44px 16px 60px' },
   header: { textAlign: 'center', marginBottom: '20px' },
   badge: { display: 'inline-block', background: 'rgba(236, 72, 153, 0.15)', color: '#f472b6', padding: '4px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: '600' },
   title: { fontSize: '28px', fontWeight: '800', margin: '8px 0 4px', background: 'linear-gradient(to right, #f472b6, #a855f7)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' },

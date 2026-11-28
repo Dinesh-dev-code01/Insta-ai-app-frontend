@@ -1,5 +1,10 @@
 {
   "appId": "com.dinesh.instaboostai",
   "appName": "InstaBoost AI",
-  "webDir": "dist"
+  "webDir": "dist",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
 }
