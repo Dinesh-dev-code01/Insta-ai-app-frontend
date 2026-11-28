@@ -22,22 +22,24 @@ export default function App() {
     setLoading(true);
     setResult(null);
     try {
- const response = await fetch('https://instaboost-backend-rg0s.onrender.com', {
+      const response = await fetch('https://instaboost-backend-rg0s.onrender.com/api/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ topic, vibe, language }),
       });
-      const json = await response.json();
+      const rawText = await response.text();
+      if (rawText.startsWith('<')) {
+        return alert('Server waking up bro! 30 seconds wait panni thirumba tap pannunga ⏳');
+      }
+      const json = JSON.parse(rawText);
       if (json.success) setResult(json.data);
       else alert('Error: ' + json.message);
-} catch (err) {
-  alert('Error: ' + err.message);
-} finally {
-
+    } catch (err) {
+      alert('Error: ' + err.message);
+    } finally {
       setLoading(false);
     }
   };
-
   const copyText = (text, id) => {
     navigator.clipboard.writeText(text);
     setCopiedIndex(id);
