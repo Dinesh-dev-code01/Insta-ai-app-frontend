@@ -26,7 +26,7 @@ export default function App() {
           adSize: BannerAdSize.ADAPTIVE_BANNER,
           position: BannerAdPosition.BOTTOM_CENTER,
           margin: 0,
-          isTesting: true
+          isTesting: false
         });
       } catch (e) {
         console.log('AdMob skip:', e);
@@ -146,7 +146,7 @@ export default function App() {
 }
 const styles = {
   container: { minHeight: '100vh', backgroundColor: '#0f172a', display: 'flex', justifyContent: 'center', fontFamily: 'system-ui, sans-serif', color: '#f8fafc' },
- appShell: { width: '100%', maxWidth: '460px', padding: '44px 16px 60px' },
+   appShell: { width: '100%', maxWidth: '460px', padding: '44px 16px 85px' },
   header: { textAlign: 'center', marginBottom: '20px' },
   badge: { display: 'inline-block', background: 'rgba(236, 72, 153, 0.15)', color: '#f472b6', padding: '4px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: '600' },
   title: { fontSize: '28px', fontWeight: '800', margin: '8px 0 4px', background: 'linear-gradient(to right, #f472b6, #a855f7)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' },
